@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Drone_Script : MonoBehaviour
 {
-    // drag these in
     public Transform aimSphere1;
     public Transform aimSphere2;
     public GameObject bulletPrefab;
@@ -71,7 +70,7 @@ public class Drone_Script : MonoBehaviour
             player = p.transform;
         }
 
-        // makes its own laser, nothing to set up (uses one already on the drone if there is one)
+        // makes its own laser
         laser = GetComponent<LineRenderer>();
         if (laser == null)
         {
@@ -146,7 +145,7 @@ public class Drone_Script : MonoBehaviour
             }
         }
 
-        // ---------- roaming (happens in every state, even while shooting) ----------
+        //  roaming (happens in every state, even while shooting) 
         float speed = flySpeed;
         if (state != 0)
         {
@@ -212,7 +211,7 @@ public class Drone_Script : MonoBehaviour
             }
         }
 
-        // ---------- states ----------
+        //  states 
         if (state == 0)
         {
             if (lookingAround)

@@ -3,7 +3,8 @@
     "rootNamespace": "AZE.AdvancedFirstPerson",
     "references": [
         "Unity.InputSystem",
-        "Unity.Cinemachine"
+        "Unity.Cinemachine",
+        "MicroBar"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

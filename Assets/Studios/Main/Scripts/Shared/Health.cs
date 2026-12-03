@@ -7,13 +7,16 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
     public class Health : MonoBehaviour
     {
         [FormerlySerializedAs("MaxHealth")]
-        [Tooltip("Maximum amount of health")] public float maxHealth = 10f;
+        [Tooltip("Maximum amount of health")] public float maxHealth = 100f;
 
         [FormerlySerializedAs("CriticalHealthRatio")]
         [Tooltip("Health ratio at which the critical health vignette starts appearing")]
         public float criticalHealthRatio = 0.3f;
 
-        UnityAction<float, GameObject> OnDamaged;
+        [Tooltip("Tick this on the player only so the health bar follows it")]
+        public bool isPlayer;
+
+        public UnityAction<float, GameObject> onDamaged;
         public UnityAction<float> OnHealed;
         public UnityAction OnDie;
 
@@ -24,13 +27,7 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
         public float GetRatio() => CurrentHealth / maxHealth;
         public bool IsCritical() => GetRatio() <= criticalHealthRatio;
 
-        bool m_IsDead;
-
-        public Health(UnityAction<float, GameObject> onDamaged, UnityAction<float> onHealed)
-        {
-            OnDamaged = onDamaged;
-            OnHealed = onHealed;
-        }
+        bool mIsDead;
 
         void Start()
         {
@@ -43,7 +40,11 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
             CurrentHealth += healAmount;
             CurrentHealth = Mathf.Clamp(CurrentHealth, 0f, maxHealth);
 
-            // call OnHeal action
+            if (isPlayer && MainManager.Instance != null)
+            {
+                MainManager.Instance.SetHealth(CurrentHealth);
+            }
+
             float trueHealAmount = CurrentHealth - healthBefore;
             if (trueHealAmount > 0f)
             {
@@ -60,11 +61,15 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
             CurrentHealth -= damage;
             CurrentHealth = Mathf.Clamp(CurrentHealth, 0f, maxHealth);
 
-            // call OnDamage action
+            if (isPlayer && MainManager.Instance != null)
+            {
+                MainManager.Instance.SetHealth(CurrentHealth);
+            }
+
             float trueDamageAmount = healthBefore - CurrentHealth;
             if (trueDamageAmount > 0f)
             {
-                OnDamaged?.Invoke(trueDamageAmount, damageSource);
+                onDamaged?.Invoke(trueDamageAmount, damageSource);
             }
 
             HandleDeath();
@@ -74,23 +79,34 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
         {
             CurrentHealth = 0f;
 
-            // call OnDamage action
-            OnDamaged?.Invoke(maxHealth, null);
+            if (isPlayer && MainManager.Instance != null)
+            {
+                MainManager.Instance.SetHealth(CurrentHealth);
+            }
+
+            onDamaged?.Invoke(maxHealth, null);
 
             HandleDeath();
         }
 
         void HandleDeath()
         {
-            if (m_IsDead)
+            if (mIsDead)
                 return;
 
-            // call OnDie action
             if (CurrentHealth <= 0f)
             {
-                m_IsDead = true;
+                mIsDead = true;
                 OnDie?.Invoke();
             }
         }
+
+        // right click the Health component in play mode to test
+        [ContextMenu("Test Damage")]
+        void TestDamage()
+        {
+            TakeDamage(10f, null);
+        }
     }
 }
+

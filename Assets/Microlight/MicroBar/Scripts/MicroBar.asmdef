@@ -1,0 +1,16 @@
+{
+    "name": "MicroBar",
+    "rootNamespace": "",
+    "references": [
+        "GUID:170e1a14c36006b4e89d4b09bed22843"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
