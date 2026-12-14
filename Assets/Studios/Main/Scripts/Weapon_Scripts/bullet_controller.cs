@@ -5,7 +5,9 @@ namespace AZE.AdvancedFirstPerson
 {
     public class bullet_controller : MonoBehaviour
     {
-        public float time = 0;
+        private float time = 0;
+
+        public float cooldown = 5;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -22,7 +24,7 @@ namespace AZE.AdvancedFirstPerson
         private void FixedUpdate()
         {
             time += Time.deltaTime;
-            if (time > 1)
+            if (time >= cooldown)
             {
                 time = 0;
                 Destroy(gameObject);

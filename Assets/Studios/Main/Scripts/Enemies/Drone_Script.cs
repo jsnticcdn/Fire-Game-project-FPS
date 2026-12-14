@@ -65,7 +65,7 @@ public class Drone_Script : MonoBehaviour
         startPos = transform.position;
         lastSeenPoint = startPos;
 
-        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        GameObject p = GameObject.FindGameObjectWithTag("Actual_Player");
         if (p != null)
         {
             player = p.transform;
@@ -111,7 +111,7 @@ public class Drone_Script : MonoBehaviour
                 if (hits[i].distance < closest)
                 {
                     closest = hits[i].distance;
-                    playerIsFirst = hits[i].collider.CompareTag("Player");
+                    playerIsFirst = hits[i].collider.CompareTag("Actual_Player");
                 }
             }
             canSee = playerIsFirst;

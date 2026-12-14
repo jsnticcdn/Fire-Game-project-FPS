@@ -10,18 +10,17 @@ namespace AZE.AdvancedFirstPerson
         public GameObject punchspot;
         private GameObject x;
         public GameObject punch;
-        public bool Player_Detected = false;
+        private bool Player_Detected = false;
         public float roam_speed = 4;
         public float Run_Speed = 2;
         public float punch_speed = 8;
-        public float time;
-        public float time1;
+        private float[] time;
         private Random rand = new Random();
         private Vector3 randvec =  new Vector3();
         [HideInInspector]
         private GameObject player = null;
 
-        private GameObject ActualPlayer = null;
+        private Vector3 player_past_position = new Vector3();
         public Rigidbody punchrb;
         private bool[] functionpath = {true,false,false};
         
@@ -35,15 +34,31 @@ namespace AZE.AdvancedFirstPerson
         {
             
             
-            time += Time.deltaTime;
-            time1  += Time.deltaTime;
+            time[0] += Time.deltaTime;
+            time[1]  += Time.deltaTime;
+            //time[3] += Time.deltaTime;
 
-            if (time >= 2)
+            if (time[0] >= 2)
             {
                 randvec = new Vector3(rand.Next(-10, 10), 0, rand.Next(-10, 10));
-                time = 0;
+                time[0] = 0;
 
             }
+
+            if (time[3] >= 3)
+            {
+                if (Player_Detected)
+                {
+                    player_past_position.x = player.transform.position.x;
+                    player_past_position.z = player.transform.position.z;
+                }
+                
+            }
+            
+            
+            
+            
+            
             if (functionpath[0] == true)
             {
                 RoamFunction();
@@ -74,8 +89,8 @@ namespace AZE.AdvancedFirstPerson
                 if (Player_Detected)
                 {
                     functionpath[0] = false;
-                    
                     functionpath[1] = true;
+                    Debug.Log(player_past_position);
                 }
                 
             
@@ -86,10 +101,9 @@ namespace AZE.AdvancedFirstPerson
 
         void RunFunction()
         {
-           
-            //transform.localPosition = Vector3.MoveTowards(transform.position, player.transform.position, Run_Speed * Time.deltaTime);
-            transform.localPosition = Vector3.MoveTowards(transform.position, player.transform.position, Run_Speed * Time.deltaTime);
-            if (transform.localPosition.x.Equals(player.transform.position.x))
+            
+            transform.localPosition = Vector3.MoveTowards(transform.position, player_past_position, Run_Speed * Time.deltaTime);
+            if (transform.localPosition.x.Equals(player_past_position.x) && transform.localPosition.z.Equals(player_past_position.z))
             {
                
                 functionpath[0] = false;
@@ -109,7 +123,7 @@ namespace AZE.AdvancedFirstPerson
         private IEnumerator attackf()
         {
             yield return new WaitForSeconds(2);
-            if (time1 >= 4)
+            if (time[1] >= 4)
             {
                
                 x = Instantiate(punch, punchspot.transform.position, transform.rotation);
@@ -125,38 +139,17 @@ namespace AZE.AdvancedFirstPerson
             }
            
             yield return new WaitForSeconds(2);
-            if (Player_Detected == false && time1 < 3)
+            if (Player_Detected == false && time[1] < 3)
             {
                 functionpath[0] = true;
                 functionpath[2] = false;
             }
-            time1 = 0;
+            time[1] = 0;
             
         }
-        void attackfunction()
-        {
-            if (time1 >= 4)
-            {
-               
-                    x = Instantiate(punch, punchspot.transform.position, punch.transform.rotation);
-                    
-                
-                 punchrb = x.GetComponent<Rigidbody>();
-                 punchrb.AddForce(punchspot.transform.forward*punch_speed, ForceMode.Impulse);
-                
-                 
-                
-               
-                
-            }
-            time1 = 0;
-           
-            if (Player_Detected == false && time1 < 3)
-            {
-                functionpath[0] = true;
-                functionpath[2] = false;
-            }
-        }
+        
+        
+        
         
 
         private void OnTriggerEnter(Collider other)
@@ -166,17 +159,13 @@ namespace AZE.AdvancedFirstPerson
                 if (child.gameObject.CompareTag("Player"))
                 {
                     player = child.gameObject;
-                    player = child.gameObject;
                     Player_Detected = true;
                     functionpath[0] = false;
                     functionpath[1] = true;
                 }
                 
             }
-            if (other.gameObject.CompareTag("Player"))
-            {
-                ActualPlayer = other.gameObject;
-            }
+           
         }
         private void OnTriggerStay(Collider other)
         {

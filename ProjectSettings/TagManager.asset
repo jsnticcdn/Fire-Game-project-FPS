@@ -10,6 +10,7 @@ TagManager:
   - Enemy
   - Enemy_Bullet
   - Actual_Player
+  - Big_Bullet
   layers:
   - Default
   - TransparentFX

@@ -108,6 +108,20 @@ namespace AZE.AdvancedFirstPerson.Studios.Main.Scripts.Shared
                 }
                 
             }
+            else if (other.CompareTag("Big_Bullet"))
+            {
+                Alt_Health -= 20;
+                Destroy(other.gameObject);
+                if (Alt_Health <= 0f)
+                {
+                    Kill();
+                    Destroy(gameObject);
+                    Destroy(other.gameObject);
+                }
+                
+            }
+
+           
         }
     }
 }

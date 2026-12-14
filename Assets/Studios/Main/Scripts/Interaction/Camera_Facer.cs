@@ -17,7 +17,7 @@ namespace AZE.AdvancedFirstPerson
         // Update is called once per frame
         void Update()
         {
-            
+            LookAtPlayer();
             if (Lock_Y_Rotation)
             {
                 transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, 0);
@@ -33,35 +33,37 @@ namespace AZE.AdvancedFirstPerson
         
         }
 
-        private void FixedUpdate()
+        void LookAtPlayer()
         {
             if (Player_Detected)
             {
                 transform.LookAt(player.transform, Vector3.up);
             }
-        }
-
-
-        private void OnTriggerStay(Collider other)
-        {
+            else
+            {
+                return;
+            }
+             
             
-                if (other.gameObject.CompareTag("Actual_Player"))
+        }
+        
+
+        private void OnTriggerEnter(Collider other)
+        {
+            foreach (Transform child in other.transform)
+            {
+                if (child.gameObject.CompareTag("Player"))
                 {
-                   
-                    player = other.gameObject;
+                    player = child.gameObject;
                     Player_Detected = true;
-                    transform.LookAt(player.transform, Vector3.up);
-                }
-                else
-                {
-                   
-                    Player_Detected = false;
-                    player = null;
-                    transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, 0);
+                    
                 }
                 
-            
+            }
            
         }
+
+
+      
     }
 }

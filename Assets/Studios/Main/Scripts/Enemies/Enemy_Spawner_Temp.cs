@@ -6,7 +6,7 @@ namespace AZE.AdvancedFirstPerson
     {
         public float time = 0;
         public float cooldown = 10;
-        public float count = -8;
+        private float count = -8;
         public float maxenemies = 8;
         private Vector3 offset = new Vector3(1.5f, .5f, 1.5f);
         public GameObject enemy;
