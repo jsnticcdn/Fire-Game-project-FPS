@@ -26,7 +26,7 @@ namespace AZE.AdvancedFirstPerson
         // Update is called once per frame
         void Update()
         {
-           ReloadTime += Time.deltaTime;
+           
             
             
             if (Input.GetMouseButtonDown(0))
