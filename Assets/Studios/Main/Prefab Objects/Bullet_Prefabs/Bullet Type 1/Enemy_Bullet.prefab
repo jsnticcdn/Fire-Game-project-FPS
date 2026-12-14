@@ -147,4 +147,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b883a1a67d1ce14faec969f9a7f0b7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AZE.AdvancedFirstPerson::AZE.AdvancedFirstPerson.bullet_controller
-  time: 0
+  maxtime: 1
